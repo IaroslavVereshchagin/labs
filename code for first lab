@@ -1,0 +1,44 @@
+def hour(h):
+    if h % 10 == 1 and h % 100 != 11:
+        return "час"
+    elif 2 <= h % 10 <= 4 and not (12 <= h % 100 <= 14):
+        return "часа"
+    else:
+        return "часов"
+
+def minuts(m):
+    if m % 10 == 1 and m % 100 != 11:
+        return "минута"
+    elif 2 <= m % 10 <= 4 and not (12 <= m % 100 <= 14):
+        return "минуты"
+    else:
+        return "минут"
+
+def period_in_day(h):
+    if 0 <= h < 6:
+        return "ночи"
+    elif 6 <= h < 12:
+        return "утра"
+    elif 12 <= h < 18:
+        return "дня"
+    elif 18 <= h <= 23:
+        return "вечера"
+try:
+    h, m = map(int, input().split())
+    if h < 0 or m < 0:
+        print("Время не может быть отрицательным")
+    elif not (0 <= h <= 23 and 0 <= m <= 59):
+        print("Некорректное время")
+    else:
+        if h == 0 and m == 0:
+            print("полночь")
+        elif h == 12 and m == 0:
+            print("полдень")
+        else:
+            period = period_in_day(h)
+            if m == 0:
+                print(f"{h} {hour(h)} {period} ровно")
+            else:
+                print(f"{h} {hour(h)} {m} {minuts(m)} {period}")
+except ValueError:
+    print("Некорректный ввод")
